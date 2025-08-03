@@ -1,0 +1,38 @@
+{
+  "name": "bmi-calculator",
+  "version": "1.0.0",
+  "description": "A modern, responsive BMI (Body Mass Index) calculator web application with health recommendations",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "serve": "npx http-server . -p 8080",
+    "dev": "npx live-server --port=3000 --open=/index.html"
+  },
+  "keywords": [
+    "bmi",
+    "calculator",
+    "health",
+    "fitness",
+    "body-mass-index",
+    "web-app",
+    "javascript",
+    "responsive"
+  ],
+  "author": "BMI Calculator Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/bmi-calculator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/bmi-calculator/issues"
+  },
+  "homepage": "https://github.com/your-username/bmi-calculator#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
