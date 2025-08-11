@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UKMEC App</title>
+    <meta name="description" content="UK Medical Eligibility Criteria (UKMEC) reference app" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231e40af'/%3E%3Ctext x='50' y='60' font-size='54' text-anchor='middle' fill='white' font-family='Arial'%3EU%3C/text%3E%3C/svg%3E" />
+
+    <script>
+      window.tailwind = {
+        config: {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              colors: {
+                primary: {
+                  50: '#eff6ff',
+                  100: '#dbeafe',
+                  200: '#bfdbfe',
+                  300: '#93c5fd',
+                  400: '#60a5fa',
+                  500: '#3b82f6',
+                  600: '#2563eb',
+                  700: '#1d4ed8',
+                  800: '#1e40af',
+                  900: '#1e3a8a'
+                }
+              },
+              boxShadow: {
+                soft: '0 2px 10px rgba(0,0,0,0.06)'
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .fade-in { animation: fade-in 250ms ease-out; }
+        @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+      }
+    </style>
+  </head>
+  <body class="h-full bg-gray-50 text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
+    <div class="min-h-full flex flex-col">
+      <!-- Header -->
+      <header class="sticky top-0 z-20 backdrop-blur bg-white/70 border-b border-gray-200 dark:bg-gray-950/70 dark:border-gray-800">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="h-9 w-9 rounded-lg bg-primary-700 grid place-items-center text-white font-bold shadow-soft">U</div>
+            <div>
+              <div class="font-semibold tracking-tight">UKMEC</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400">Reference helper</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="themeToggle" class="inline-flex items-center gap-2 rounded-md border border-gray-200 dark:border-gray-800 px-3 py-1.5 text-sm hover:bg-gray-50 dark:hover:bg-gray-900 transition">
+              <span class="i">🌙</span>
+              <span class="hidden sm:inline">Theme</span>
+            </button>
+            <a href="https://www.fsrh.org/ukmec/" target="_blank" rel="noreferrer" class="text-sm text-primary-700 hover:underline dark:text-primary-400">UKMEC source</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main class="flex-1">
+        <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
+            <!-- Left: Controls -->
+            <aside class="lg:col-span-1 space-y-6">
+              <!-- Search -->
+              <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 shadow-soft">
+                <label for="search" class="block text-sm font-medium mb-2">Search conditions</label>
+                <div class="flex items-center gap-2">
+                  <input id="search" type="text" placeholder="e.g. migraine with aura, postpartum" class="w-full rounded-lg border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                  <button id="clearSearch" class="px-2 py-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" title="Clear">✖</button>
+                </div>
+              </div>
+
+              <!-- Method filters -->
+              <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 shadow-soft">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="text-sm font-medium">Contraceptive methods</div>
+                  <button id="methodsReset" class="text-xs text-primary-700 hover:underline dark:text-primary-400">Reset</button>
+                </div>
+                <div id="methodChips" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Info -->
+              <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 shadow-soft text-sm text-gray-600 dark:text-gray-400">
+                <p class="mb-2">Categories: 1 (no restriction), 2 (advantages generally outweigh risks), 3 (risks usually outweigh advantages), 4 (unacceptable risk).</p>
+                <p class="mb-2">This tool is for educational use and does not replace clinical judgement. Verify against official sources.</p>
+              </div>
+            </aside>
+
+            <!-- Right: Results -->
+            <section class="lg:col-span-3 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold">Results</h2>
+                <div id="resultCount" class="text-sm text-gray-500 dark:text-gray-400">0 items</div>
+              </div>
+
+              <div id="results" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <!-- Detail Drawer -->
+      <div id="detailDrawer" class="fixed inset-0 z-30 hidden">
+        <div class="absolute inset-0 bg-black/40" data-close></div>
+        <aside class="absolute right-0 top-0 h-full w-full sm:w-[32rem] bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-gray-800 shadow-xl p-6 overflow-y-auto">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="detailTitle" class="text-xl font-semibold"></h3>
+            <button class="rounded-md p-2 hover:bg-gray-100 dark:hover:bg-gray-800" data-close aria-label="Close">✖</button>
+          </div>
+          <div id="detailContent" class="space-y-4"></div>
+        </aside>
+      </div>
+
+      <footer class="border-t border-gray-200 dark:border-gray-800 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+        Built for demonstration purposes. Verify against official UKMEC guidance.
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
